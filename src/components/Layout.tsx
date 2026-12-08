@@ -20,45 +20,44 @@ interface NavGroup {
   items: Array<{
     to: string;
     label: string;
-    tag: string;
     icon: ReactNode;
   }>;
 }
 
 const NAV_GROUPS: NavGroup[] = [
   {
-    label: 'Base',
+    label: 'General',
     items: [
-      { to: '/', label: 'Estado de Servicios', tag: 'HU-01', icon: <LayoutDashboard size={16} /> },
+      { to: '/', label: 'Estado de Servicios', icon: <LayoutDashboard size={16} /> },
     ],
   },
   {
-    label: 'MVP 1 · 60%',
+    label: 'Originación y Crédito',
     items: [
-      { to: '/solicitud', label: 'Solicitar Crédito', tag: 'HU-03', icon: <FileCheck2 size={16} /> },
-      { to: '/scoring', label: 'Motor de Scoring & Buró', tag: 'HU-04/05', icon: <Gauge size={16} /> },
-      { to: '/creditos', label: 'Créditos & Revisión', tag: 'HU-06', icon: <Activity size={16} /> },
+      { to: '/solicitud', label: 'Solicitar Crédito', icon: <FileCheck2 size={16} /> },
+      { to: '/scoring', label: 'Motor de Scoring & Buró', icon: <Gauge size={16} /> },
+      { to: '/creditos', label: 'Créditos & Revisión', icon: <Activity size={16} /> },
     ],
   },
   {
-    label: 'MVP 2 · 70%',
+    label: 'Operaciones',
     items: [
-      { to: '/desembolsos', label: 'Desembolsos', tag: 'HU-07', icon: <Banknote size={16} /> },
-      { to: '/cobranza', label: 'Cobranza', tag: 'HU-08', icon: <PhoneCall size={16} /> },
+      { to: '/desembolsos', label: 'Desembolsos', icon: <Banknote size={16} /> },
+      { to: '/cobranza', label: 'Cobranza', icon: <PhoneCall size={16} /> },
     ],
   },
   {
-    label: 'MVP 3 · 80%',
+    label: 'Ecosistema y Seguridad',
     items: [
-      { to: '/inversionistas', label: 'Portal Inversionistas', tag: 'HU-09', icon: <TrendingUp size={16} /> },
-      { to: '/fraude', label: 'Alertas de Fraude', tag: 'HU-10', icon: <ShieldAlert size={16} /> },
-      { to: '/educacion', label: 'Educación Financiera', tag: 'HU-11', icon: <GraduationCap size={16} /> },
+      { to: '/inversionistas', label: 'Portal Inversionistas', icon: <TrendingUp size={16} /> },
+      { to: '/fraude', label: 'Alertas de Fraude', icon: <ShieldAlert size={16} /> },
+      { to: '/educacion', label: 'Educación Financiera', icon: <GraduationCap size={16} /> },
     ],
   },
   {
-    label: 'MVP 4 · 100%',
+    label: 'Cumplimiento',
     items: [
-      { to: '/auditoria', label: 'Auditoría Superintendencia', tag: 'HU-12', icon: <Award size={16} /> },
+      { to: '/auditoria', label: 'Auditoría Superintendencia', icon: <Award size={16} /> },
     ],
   },
 ];
@@ -92,7 +91,6 @@ export function Layout() {
                     {item.icon}
                     <span>{item.label}</span>
                   </span>
-                  <span className="nav-tag">{item.tag}</span>
                 </NavLink>
               ))}
             </div>
@@ -116,7 +114,7 @@ export function Layout() {
       <div className="main-area">
         <header className="topbar">
           <div style={{ fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
-            NeoLend Financial Corp. · Hackathon Final
+            NeoLend Financial Corp. · Plataforma de Crédito Digital
           </div>
           {user && (
             <span className="badge badge-info">
