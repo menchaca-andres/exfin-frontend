@@ -1,0 +1,29 @@
+.score-page { display: grid; gap: 1rem; }
+.score-page h1, .score-page h2, .score-page h3 { margin: 0; }
+.score-page h1 { font-size: clamp(1.55rem, 3vw, 2.35rem); }
+.score-page h2 { font-size: 1.05rem; }
+.score-page h3 { margin-top: 1rem; font-size: 1rem; }
+.score-page p, .score-heading div > span, .score-page small { color: var(--text-secondary); }
+.score-page header p, .score-page section p { margin: .45rem 0 .65rem; }
+.score-overview, .score-metrics { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); }
+.score-heading { display: flex; gap: .65rem; justify-content: space-between; align-items: start; flex-wrap: wrap; }
+.score-metrics > div { background: var(--bg-page); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: .7rem 1rem; }
+.score-metrics { margin: 1rem 0; }
+.score-metrics span { color: var(--text-secondary); font-size: .85rem; display: block; }
+.score-metrics strong { font-size: 1.45rem; }
+.score-metrics .score-source { font-size: 1.08rem; line-height: 2; }
+.score-actions, .score-actions form { display: flex; align-items: end; gap: .65rem; flex-wrap: wrap; }
+.score-actions { margin-top: .65rem; justify-content: space-between; }
+.score-actions .input-group, .score-heading .input-group { margin: 0; }
+.score-caption { font-size: .86rem; }
+.shap-list { list-style: none; padding: 0; margin-bottom: 0; display: grid; gap: .65rem; }
+.shap-list li { display: grid; grid-template-columns: minmax(7rem, 11rem) minmax(3rem, 1fr) 3.75rem; align-items: center; gap: .6rem; font-size: .87rem; }
+.shap-track { position: relative; height: .65rem; background: var(--bg-elevated); border-radius: .3rem; }
+.shap-track::after { content: ''; position: absolute; top: -.12rem; bottom: -.12rem; left: 50%; border-left: 1px solid var(--text-secondary); }
+.shap-track i { display: block; position: absolute; height: 100%; left: 50%; background: var(--status-warning); border-radius: .25rem; }
+.shap-track i[data-negative='true'] { left: auto; right: 50%; background: var(--brand-accent); }
+.shap-list output { text-align: right; font-family: var(--font-mono); }
+.score-table { overflow-x: auto; }
+.score-table table { width: 100%; border-collapse: collapse; text-align: left; }
+.score-table th, .score-table td { padding: .45rem .5rem; border-bottom: 1px solid var(--border-subtle); }
+.score-table th { color: var(--text-secondary); font-size: .84rem; }

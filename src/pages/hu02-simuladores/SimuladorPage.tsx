@@ -123,10 +123,6 @@ export function SimuladorPage() {
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 16 }}>
         <div>
-          <div style={{ display: 'flex', gap: 8, marginBottom: 6 }}>
-            <span className="badge badge-ok">HU-02</span>
-            <span className="badge badge-warn">Responsable: I1</span>
-          </div>
           <h1 style={{ margin: 0, fontSize: '1.5rem' }}>Control remoto de la demo</h1>
           <p style={{ margin: '4px 0 0', color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
             Simuladores de APIs externas · se actualiza cada {REFRESCO_MS / 1000} s

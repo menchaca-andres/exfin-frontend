@@ -4,23 +4,22 @@ import { apiRequest } from '../api/client';
 
 interface ServiceDescriptor {
   name: string;
-  hu: string;
-  owner: string;
+  description: string;
   endpoint: string;
 }
 
 const SERVICES: ServiceDescriptor[] = [
-  { name: 'gateway', hu: 'HU-01', owner: 'I1', endpoint: '/api/health' },
-  { name: 'simuladores', hu: 'HU-02', owner: 'I1', endpoint: '/api/simuladores/health' },
-  { name: 'ms-solicitudes', hu: 'HU-03', owner: 'I2', endpoint: '/api/solicitudes/health' },
-  { name: 'ms-scoring', hu: 'HU-04 / HU-05', owner: 'I3', endpoint: '/api/scoring/health' },
-  { name: 'ms-creditos', hu: 'HU-06', owner: 'I4', endpoint: '/api/creditos/health' },
-  { name: 'ms-desembolsos', hu: 'HU-07', owner: 'I4', endpoint: '/api/desembolsos/health' },
-  { name: 'ms-cobranza', hu: 'HU-08', owner: 'I5', endpoint: '/api/cobranza/health' },
-  { name: 'ms-inversionistas', hu: 'HU-09', owner: 'I5', endpoint: '/api/inversionistas/health' },
-  { name: 'ms-fraude', hu: 'HU-10', owner: 'I2', endpoint: '/api/fraude/health' },
-  { name: 'ms-educacion', hu: 'HU-11', owner: 'I5', endpoint: '/api/educacion/health' },
-  { name: 'ms-auditoria', hu: 'HU-12', owner: 'I2', endpoint: '/api/auditoria/health' },
+  { name: 'gateway', description: 'API Gateway y autenticación JWT', endpoint: '/api/health' },
+  { name: 'simuladores', description: 'Buró SOAP, OCR y fuentes externas', endpoint: '/api/simuladores/health' },
+  { name: 'ms-solicitudes', description: 'Originación y orquestación de solicitudes', endpoint: '/api/solicitudes/health' },
+  { name: 'ms-scoring', description: 'Motor de scoring SHAP, Blue/Green y Circuit Breaker', endpoint: '/api/scoring/health' },
+  { name: 'ms-creditos', description: 'Decisión de créditos (CQRS + Event Sourcing)', endpoint: '/api/creditos/health' },
+  { name: 'ms-desembolsos', description: 'Desembolso multicanal con reintentos', endpoint: '/api/desembolsos/health' },
+  { name: 'ms-cobranza', description: 'Cuotas, recordatorios, acuerdos y mora', endpoint: '/api/cobranza/health' },
+  { name: 'ms-inversionistas', description: 'Métricas de cartera en tiempo real', endpoint: '/api/inversionistas/health' },
+  { name: 'ms-fraude', description: 'Verificación biométrica local y velocidad', endpoint: '/api/fraude/health' },
+  { name: 'ms-educacion', description: 'Educación financiera gamificada', endpoint: '/api/educacion/health' },
+  { name: 'ms-auditoria', description: 'Libro inmutable firmado con Ed25519', endpoint: '/api/auditoria/health' },
 ];
 
 type HealthState = 'loading' | 'ok' | 'degraded' | 'offline';
@@ -85,7 +84,7 @@ export function DashboardPage() {
                 <span className={`badge ${badgeClass}`}>{info.state.toUpperCase()}</span>
               </div>
               <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
-                {svc.hu} · Responsable: <strong>{svc.owner}</strong>
+                {svc.description}
               </div>
               <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.74rem', color: 'var(--text-muted)' }}>
                 {svc.endpoint}
