@@ -11,6 +11,11 @@ const DEMO_PRESETS = [
   { rol: 'INVERSIONISTA', email: 'inversionista@neolend.io' },
   { rol: 'REGULADOR', email: 'regulador@neolend.io' },
   { rol: 'ADMIN', email: 'admin@neolend.io' },
+  { rol: 'BUEN_PAGADOR', email: 'buenpagador@neolend.io' },
+  { rol: 'SIN_HISTORIAL', email: 'sinhistorial@neolend.io' },
+  { rol: 'MOROSO', email: 'moroso@neolend.io' },
+  { rol: 'IDENTIDAD_ROBADA', email: 'identidadrobada@neolend.io' },
+  { rol: 'MONTO_ALTO', email: 'montoalto@neolend.io' },
 ];
 
 export function LoginPage() {

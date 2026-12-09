@@ -11,6 +11,7 @@ import {
   LogOut,
   PhoneCall,
   ShieldAlert,
+  SlidersHorizontal,
   TrendingUp,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -21,6 +22,7 @@ interface NavGroup {
     to: string;
     label: string;
     icon: ReactNode;
+    soloAdmin?: boolean;
   }>;
 }
 
@@ -29,6 +31,7 @@ const NAV_GROUPS: NavGroup[] = [
     label: 'General',
     items: [
       { to: '/', label: 'Estado de Servicios', icon: <LayoutDashboard size={16} /> },
+      { to: '/simulador', label: 'Simulador de la demo', icon: <SlidersHorizontal size={16} />, soloAdmin: true },
     ],
   },
   {
@@ -80,7 +83,7 @@ export function Layout() {
           {NAV_GROUPS.map((group) => (
             <div className="nav-section" key={group.label}>
               <div className="nav-section-label">{group.label}</div>
-              {group.items.map((item) => (
+              {group.items.filter((item) => !item.soloAdmin || user?.rol === 'ADMIN').map((item) => (
                 <NavLink
                   key={item.to}
                   to={item.to}
