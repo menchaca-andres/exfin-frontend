@@ -12,6 +12,8 @@ export interface AuthUser {
   email: string;
   rol: UserRole;
   fondoId?: string;
+  /** Solo los solicitantes de la demo: BUEN_PAGADOR, SIN_HISTORIAL, MOROSO, IDENTIDAD_ROBADA o MONTO_ALTO. */
+  perfilDemo?: string;
 }
 
 export interface ApiErrorShape {

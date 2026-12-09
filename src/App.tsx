@@ -13,6 +13,7 @@ import { InversionistasPage } from './pages/hu09-inversionistas/InversionistasPa
 import { FraudePage } from './pages/hu10-fraude/FraudePage';
 import { EducacionPage } from './pages/hu11-educacion/EducacionPage';
 import { AuditoriaPage } from './pages/hu12-auditoria/AuditoriaPage';
+import { SimuladorPage } from './pages/hu02-simuladores/SimuladorPage';
 
 function ProtectedRoute({ children }: { children: ReactNode }) {
   const { user, loading } = useAuth();
@@ -56,6 +57,7 @@ export function App() {
             <Route path="fraude" element={<FraudePage />} />
             <Route path="educacion" element={<EducacionPage />} />
             <Route path="auditoria" element={<AuditoriaPage />} />
+            <Route path="simulador" element={<SimuladorPage />} />
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
